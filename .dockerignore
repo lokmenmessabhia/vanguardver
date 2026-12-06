@@ -1,0 +1,13 @@
+node_modules
+dist
+.git
+.env
+.env.*
+*.log
+secrets
+serviceAccount*.json
+server/.vapid.json
+server/uploads
+tests
+docs
+.claude

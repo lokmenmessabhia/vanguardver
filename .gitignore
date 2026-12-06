@@ -1,0 +1,13 @@
+node_modules
+dist
+.env
+.env.local
+server/uploads/*
+!server/uploads/.gitkeep
+!server/uploads/resources
+server/uploads/resources/*
+!server/uploads/resources/.gitkeep
+*.log
+secrets/
+serviceAccount*.json
+server/.vapid.json

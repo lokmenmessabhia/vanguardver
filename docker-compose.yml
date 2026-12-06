@@ -1,0 +1,27 @@
+# R2 Pédagogie — lancement en une commande : docker compose up --build
+# Prérequis : un fichier .env (copie de .env.example) pointant vers le projet Supabase
+# dont les migrations de supabase/migrations/ sont appliquées.
+services:
+  app:
+    build:
+      context: .
+      args:
+        # Clés publiques injectées dans le bundle du navigateur (lues depuis .env).
+        VITE_SUPABASE_URL: ${VITE_SUPABASE_URL}
+        VITE_SUPABASE_PUBLISHABLE_KEY: ${VITE_SUPABASE_PUBLISHABLE_KEY}
+    image: r2-pedagogie:latest
+    env_file:
+      - .env
+    environment:
+      PORT: 4000
+    ports:
+      - "${HOST_PORT:-4000}:4000"
+    restart: unless-stopped
+
+  # Données de démo, à lancer à la demande : docker compose --profile seed run --rm seed
+  seed:
+    image: r2-pedagogie:latest
+    profiles: ["seed"]
+    env_file:
+      - .env
+    command: ["npx", "tsx", "server/seed.ts", "--reset"]
